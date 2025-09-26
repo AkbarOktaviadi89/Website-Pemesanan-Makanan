@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Menu;
 use App\Models\Rating;
 use App\Models\Transaction;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -17,7 +18,8 @@ class MenuController extends Controller
      */
     public function index()
     {
-        $menus = Menu::where('status', 'Available')->get();
+        // Only show available menus to customers, but show all to kasir
+        $menus = Menu::all(); // Show all menus including inactive ones for kasir
 
         $totalSold = [];
         $averageRatings = [];
@@ -28,11 +30,12 @@ class MenuController extends Controller
         }
 
         return view('pages.app.menu', [
-            'data' => Menu::all(),
+            'data' => $menus,
             'totalSold' => $totalSold,
             'averageRatings' => $averageRatings,
         ]);
     }
+    
     /**
      * Show the form for creating a new resource.
      */
@@ -121,9 +124,36 @@ class MenuController extends Controller
      */
     public function destroy(string $id)
     {
-        $data = Menu::findOrFail($id);
-        Storage::delete('public/menu/' . $data->image);
-        $data->delete();
-        return redirect()->route('app.menu')->with('success', 'Deleted menu successfully');
+        $menu = Menu::findOrFail($id);
+        
+        // Check if menu has any orders
+        $hasOrders = Order::where('menu_id', $id)->exists();
+        $hasTransactions = Transaction::where('menu_id', $id)->exists();
+        
+        if ($hasOrders || $hasTransactions) {
+            // Soft delete - just change status to inactive instead of deleting
+            $menu->update(['status' => 'Inactive']);
+            
+            return redirect()->route('app.menu')->with('success', 'Menu telah dinonaktifkan karena sudah memiliki riwayat pesanan');
+        } else {
+            // Safe to delete - no orders or transactions reference this menu
+            if ($menu->image) {
+                Storage::delete('public/menu/' . $menu->image);
+            }
+            $menu->delete();
+            
+            return redirect()->route('app.menu')->with('success', 'Menu berhasil dihapus');
+        }
+    }
+    
+    /**
+     * Restore an inactive menu
+     */
+    public function restore(string $id)
+    {
+        $menu = Menu::findOrFail($id);
+        $menu->update(['status' => 'Available']);
+        
+        return redirect()->route('app.menu')->with('success', 'Menu berhasil diaktifkan kembali');
     }
 }

@@ -43,13 +43,13 @@
   @endrole
   @role('pelanggan')
     <ul class="mt-4">
-      <li class="mb-2">
+      {{-- <li class="mb-2">
         <a href="{{ route('dashboard') }}"
           class="d-inline-block text-decoration-none text-white {{ Request::is('dashboard') ? 'active' : '' }}">
           <div class="d-flex align-items-center"><iconify-icon icon="radix-icons:dashboard"
               width="30px"></iconify-icon>&nbsp;&nbsp;&nbsp;<span class="fs-5">Dasbor</span></div>
         </a>
-      </li>
+      </li> --}}
       <li class="mb-2">
         <a href="{{ route('menu') }}"
           class="d-inline-block text-decoration-none text-white {{ Request::is('menu') ? 'active' : '' }}">

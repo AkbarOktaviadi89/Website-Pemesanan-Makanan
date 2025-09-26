@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Transaction;
+use App\Models\Order;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -11,7 +12,10 @@ class TransactionController extends Controller
 {
     public function index()
     {
-        $data = Transaction::whereIn('status', ['Done', 'Canceled', 'Rejected'])->orderBy('id', 'DESC')->get()->groupBy('code');
+        $data = Transaction::whereIn('status', ['Done', 'Canceled', 'Rejected'])
+            ->orderBy('id', 'DESC')
+            ->get()
+            ->groupBy('code');
 
         $filterData = $data->map(function ($group) {
             return $group->first();
@@ -27,7 +31,6 @@ class TransactionController extends Controller
         ]);
     }
 
-
     public function show($code)
     {
         $data = Transaction::whereIn('status', ['Rejected', 'Done', 'Canceled'])
@@ -42,15 +45,26 @@ class TransactionController extends Controller
         $order = Transaction::where(['code' => $code])->get();
         $dataBuyer = Transaction::where('code', $code)->first();
 
-        if (!$order) {
+        // Ambil data pembayaran dari tabel orders
+        $orderPayment = Order::where('code', $code)->first();
+
+        if (!$order || !$dataBuyer) {
             return abort(404);
         }
+
+        // Hitung total harga
+        $totalPrice = $order->sum(function ($item) {
+            return $item->menu->price * $item->quantity;
+        });
 
         return view('pages.app.transactions_show_pelanggan', [
             'data' => $filteredData,
             'order' => $order,
             'dataBuyer' => $dataBuyer,
+            'orderPayment' => $orderPayment,
+            'totalPrice' => $totalPrice,
             // 'snapToken' => $dataBuyer->snapToken
         ]);
     }
+
 }

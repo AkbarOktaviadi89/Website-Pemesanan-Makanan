@@ -24,6 +24,6 @@ class RegisterController extends Controller
         $user = User::create($validate);
         $user->assignRole('pelanggan');
         Auth::login($user);
-        return redirect()->intended('dashboard');
+        return redirect()->intended('menu');
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -86,7 +87,8 @@ class OrderController extends Controller
         $orders = Order::where('code', $code)->get();
 
         foreach ($orders as $order) {
-            $orderData = ['status' => 'Process'];
+            // PERUBAHAN UTAMA: Langsung set status ke 'Done' bukan 'Process'
+            $orderData = ['status' => 'Done'];
             
             // Jika ada data pembayaran, simpan ke database
             if ($request->has('paid_amount')) {
@@ -98,7 +100,12 @@ class OrderController extends Controller
             $order->update($orderData);
         }
 
-        $message = 'Confirmed orders successfully';
+        // PERUBAHAN TAMBAHAN: Update juga tabel transactions
+        Transaction::where('code', $code)->update([
+            'status' => 'Done'
+        ]);
+
+        $message = 'Order completed successfully';
         if ($request->has('paid_amount')) {
             $message .= '. Payment recorded: Rp ' . number_format($request->paid_amount, 0, ',', '.') . 
                        ', Change: Rp ' . number_format($request->change_amount ?? 0, 0, ',', '.');
@@ -115,6 +122,11 @@ class OrderController extends Controller
         foreach ($orders as $order) {
             $order->update(['status' => 'Rejected']);
         }
+
+        // Update juga tabel transactions
+        Transaction::where('code', $code)->update([
+            'status' => 'Rejected'
+        ]);
 
         return redirect()->route('app.orders')->with('success', 'Rejected orders successfully');
     }
@@ -146,6 +158,9 @@ class OrderController extends Controller
         foreach ($data as $item) {
             $item->delete();
         }
+
+        // Hapus juga dari tabel transactions
+        Transaction::where('code', $code)->delete();
 
         return redirect()->route('app.orders')->with('success', 'Deleted order successfully');
     }

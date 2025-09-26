@@ -73,22 +73,9 @@
                                                                     </span>
                                                                 </a>
 
-
-                                                                @if ($item->status != 'Pending')
-                                                                    <form action="{{ route('orders.confirmed', $item->code) }}"
-                                                                        method="POST" class="d-inline">
-                                                                        @csrf
-                                                                        @method('PUT')
-                                                                        <button type="submit"
-                                                                            class="text-white border-0 d-inline-block rounded-3"
-                                                                            style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"><span
-                                                                                class="d-flex justify-content-center align-items-center ">
-                                                                                <iconify-icon icon="mingcute:check-line"
-                                                                                    width="25px"></iconify-icon>
-                                                                            </span></button>
-                                                                    </form>
-                                                                @endif
-                                                                @if ($item->status != 'Process')
+                                                                {{-- REMOVED: User confirmation button - admin now completes orders automatically --}}
+                                                                {{-- User can only cancel if order is still pending --}}
+                                                                @if ($item->status == 'Pending')
                                                                     <form action="{{ route('orders.canceled', $item->code) }}"
                                                                         method="POST" class="d-inline">
                                                                         @csrf
@@ -309,13 +296,14 @@
                                                                 </span>
                                                             </a>
 
-                                                            <!-- Modified Confirmed Button with Modal Trigger -->
+                                                            <!-- Modified Confirmed Button with Modal Trigger - Now Completes Order -->
                                                             <button type="button"
                                                                 class="text-white border-0 d-inline-block rounded-3"
                                                                 style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                 data-bs-toggle="modal" data-bs-target="#paymentModal"
                                                                 data-order-code="{{ $item->code }}"
-                                                                data-order-total="{{ \App\Models\Order::where('code', $item->code)->with('menu')->get()->sum(function ($order) {return $order->quantity * $order->menu->price;}) }}">
+                                                                data-order-total="{{ \App\Models\Order::where('code', $item->code)->with('menu')->get()->sum(function ($order) {return $order->quantity * $order->menu->price;}) }}"
+                                                                title="Complete Order">
                                                                 <span class="d-flex justify-content-center align-items-center">
                                                                     <iconify-icon icon="mingcute:check-line"
                                                                         width="25px"></iconify-icon>
@@ -328,7 +316,8 @@
                                                                 @method('PUT')
                                                                 <button type="submit"
                                                                     class="text-white border-0 d-inline-block rounded-3"
-                                                                    style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"><span
+                                                                    style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
+                                                                    title="Reject Order"><span
                                                                         class="d-flex justify-content-center align-items-center ">
                                                                         <iconify-icon icon="uil:times"
                                                                             width="25px"></iconify-icon>
@@ -353,25 +342,21 @@
                                                 <th scope="col">Tanggal</th>
                                                 <th scope="col">Status</th>
                                                 <th scope="col">Metode Pembayaran</th>
-                                                <th scope="col">Total Bayar</th> {{-- Tambahan --}}
-                                                <th scope="col">Kembalian</th> {{-- Tambahan --}}
+                                                <th scope="col">Total Bayar</th>
+                                                <th scope="col">Kembalian</th>
                                                 <th scope="col">Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @php $no = 1; @endphp
                                             @foreach ($data as $item)
-                                                @if ($item->status == 'Pending' || $item->status == 'Process' || $item->status == 'Done')
+                                                @if ($item->status == 'Done')
                                                     <tr>
                                                         <th scope="row">{{ $no++ }}</th>
                                                         <td>{{ $item->user->name }}</td>
                                                         <td>{{ $item->created_at->diffForHumans() }}</td>
                                                         <td>
-                                                            <span
-                                                                class="badge
-            {{ $item->status == 'Pending' ? 'text-bg-warning' : '' }}
-            {{ $item->status == 'Process' ? 'text-bg-primary' : '' }}
-            {{ $item->status == 'Done' ? 'text-bg-success' : '' }}">
+                                                            <span class="badge text-bg-success">
                                                                 {{ $item->status }}
                                                             </span>
                                                         </td>
@@ -491,7 +476,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header border-0">
-                <h5 class="modal-title text-white fw-bold" id="paymentModalLabel">Konfirmasi Pembayaran</h5>
+                <h5 class="modal-title text-white fw-bold" id="paymentModalLabel">Complete Order & Payment</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                     aria-label="Tutup"></button>
             </div>
@@ -532,7 +517,7 @@
             </div>
             <div class="modal-footer border-0">
                 <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-success" id="confirmPayment">Konfirmasi Pembayaran</button>
+                <button type="button" class="btn btn-success" id="confirmPayment">Complete Order</button>
             </div>
         </div>
     </div>
@@ -635,7 +620,7 @@
                 }
             });
 
-            // Confirm payment
+            // Confirm payment - now completes the order
             confirmPaymentBtn.addEventListener('click', function() {
                 const paidAmount = parseFloat(paidAmountInput.value) || 0;
 

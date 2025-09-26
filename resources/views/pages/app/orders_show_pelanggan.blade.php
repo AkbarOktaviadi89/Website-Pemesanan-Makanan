@@ -14,14 +14,14 @@
     @php
         // Pemetaan label status agar tampil bahasa Indonesia (logic tetap pakai nilai asli)
         $statusLabel = [
-            'Pending'  => 'Menunggu',
-            'Process'  => 'Diproses',
-            'Done'     => 'Selesai',
+            'Pending' => 'Menunggu',
+            'Process' => 'Diproses',
+            'Done' => 'Selesai',
             'Rejected' => 'Ditolak',
             'Canceled' => 'Dibatalkan',
         ];
         $payLabel = [
-            'PAID'    => 'Lunas',
+            'PAID' => 'Lunas',
             'EXPIRED' => 'Kedaluwarsa',
             'PENDING' => 'Menunggu',
         ];
@@ -38,7 +38,8 @@
                                     data-bs-target="#nav-orders" type="button" role="tab" aria-controls="nav-orders"
                                     aria-selected="true">Pesanan</button>
                                 <button class="nav-link" id="nav-done-tab" data-bs-toggle="tab" data-bs-target="#nav-done"
-                                    type="button" role="tab" aria-controls="nav-done" aria-selected="false">Selesai</button>
+                                    type="button" role="tab" aria-controls="nav-done"
+                                    aria-selected="false">Selesai</button>
                                 <button class="nav-link" id="nav-canceled-tab" data-bs-toggle="tab"
                                     data-bs-target="#nav-canceled" type="button" role="tab" aria-controls="nav-canceled"
                                     aria-selected="false">Dibatalkan</button>
@@ -68,7 +69,8 @@
                                                             <td>{{ $item->code }}</td>
                                                             <td>{{ $item->created_at->format('d F Y, H:i:s') }}</td>
                                                             <td>
-                                                                <span class="badge {{ $item->status == 'Pending' ? 'text-bg-warning' : '' }} {{ $item->status == 'Process' ? 'text-bg-primary' : '' }}">
+                                                                <span
+                                                                    class="badge {{ $item->status == 'Pending' ? 'text-bg-warning' : '' }} {{ $item->status == 'Process' ? 'text-bg-primary' : '' }}">
                                                                     {{ $statusLabel[$item->status] ?? $item->status }}
                                                                 </span>
                                                             </td>
@@ -77,8 +79,10 @@
                                                                     class="text-white text-decoration-none d-inline-block rounded-3"
                                                                     style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                     title="Lihat Detail">
-                                                                    <span class="d-flex justify-content-center align-items-center ">
-                                                                        <iconify-icon icon="ph:eye" width="25px"></iconify-icon>
+                                                                    <span
+                                                                        class="d-flex justify-content-center align-items-center ">
+                                                                        <iconify-icon icon="ph:eye"
+                                                                            width="25px"></iconify-icon>
                                                                     </span>
                                                                 </a>
                                                                 @if ($item->status != 'Pending')
@@ -90,8 +94,10 @@
                                                                             class="text-white border-0 d-inline-block rounded-3"
                                                                             style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                             title="Konfirmasi Selesai">
-                                                                            <span class="d-flex justify-content-center align-items-center ">
-                                                                                <iconify-icon icon="mingcute:check-line" width="25px"></iconify-icon>
+                                                                            <span
+                                                                                class="d-flex justify-content-center align-items-center ">
+                                                                                <iconify-icon icon="mingcute:check-line"
+                                                                                    width="25px"></iconify-icon>
                                                                             </span>
                                                                         </button>
                                                                     </form>
@@ -105,8 +111,10 @@
                                                                             class="text-white border-0 d-inline-block rounded-3"
                                                                             style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                             title="Batalkan">
-                                                                            <span class="d-flex justify-content-center align-items-center ">
-                                                                                <iconify-icon icon="uil:times" width="25px"></iconify-icon>
+                                                                            <span
+                                                                                class="d-flex justify-content-center align-items-center ">
+                                                                                <iconify-icon icon="uil:times"
+                                                                                    width="25px"></iconify-icon>
                                                                             </span>
                                                                         </button>
                                                                     </form>
@@ -121,7 +129,8 @@
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade" id="nav-done" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">
+                            <div class="tab-pane fade" id="nav-done" role="tabpanel" aria-labelledby="nav-profile-tab"
+                                tabindex="0">
                                 <div class="table-responsive">
                                     <table class="table align-middle">
                                         <thead>
@@ -143,7 +152,8 @@
                                                             <td>{{ $item->code }}</td>
                                                             <td>{{ $item->created_at->format('d F Y, H:i:s') }}</td>
                                                             <td>
-                                                                <span class="badge {{ $item->status == 'Done' ? 'text-bg-success' : '' }}">
+                                                                <span
+                                                                    class="badge {{ $item->status == 'Done' ? 'text-bg-success' : '' }}">
                                                                     {{ $statusLabel[$item->status] ?? $item->status }}
                                                                 </span>
                                                             </td>
@@ -152,16 +162,20 @@
                                                                     class="text-white text-decoration-none d-inline-block rounded-3"
                                                                     style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                     title="Lihat Detail">
-                                                                    <span class="d-flex justify-content-center align-items-center ">
-                                                                        <iconify-icon icon="ph:eye" width="25px"></iconify-icon>
+                                                                    <span
+                                                                        class="d-flex justify-content-center align-items-center ">
+                                                                        <iconify-icon icon="ph:eye"
+                                                                            width="25px"></iconify-icon>
                                                                     </span>
                                                                 </a>
                                                                 <a href="{{ route('rating', ['code' => $item->code]) }}"
                                                                     class="text-white text-decoration-none d-inline-block rounded-3"
                                                                     style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                     title="Beri Rating">
-                                                                    <span class="d-flex justify-content-center align-items-center ">
-                                                                        <iconify-icon icon="ph:star" width="25px"></iconify-icon>
+                                                                    <span
+                                                                        class="d-flex justify-content-center align-items-center ">
+                                                                        <iconify-icon icon="ph:star"
+                                                                            width="25px"></iconify-icon>
                                                                     </span>
                                                                 </a>
                                                                 <form action="{{ route('orders.destroy', $item->code) }}"
@@ -172,8 +186,10 @@
                                                                         class="text-white border-0 d-inline-block rounded-3"
                                                                         style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                         title="Hapus">
-                                                                        <span class="d-flex justify-content-center align-items-center ">
-                                                                            <iconify-icon icon="fluent:delete-12-regular" width="25px"></iconify-icon>
+                                                                        <span
+                                                                            class="d-flex justify-content-center align-items-center ">
+                                                                            <iconify-icon icon="fluent:delete-12-regular"
+                                                                                width="25px"></iconify-icon>
                                                                         </span>
                                                                     </button>
                                                                 </form>
@@ -187,7 +203,8 @@
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade" id="nav-canceled" role="tabpanel" aria-labelledby="nav-contact-tab" tabindex="0">
+                            <div class="tab-pane fade" id="nav-canceled" role="tabpanel" aria-labelledby="nav-contact-tab"
+                                tabindex="0">
                                 <div class="table-responsive">
                                     <table class="table align-middle">
                                         <thead>
@@ -209,7 +226,8 @@
                                                             <td>{{ $item->code }}</td>
                                                             <td>{{ $item->created_at->format('d F Y, H:i:s') }}</td>
                                                             <td>
-                                                                <span class="badge {{ $item->status == 'Rejected' ? 'text-bg-danger' : '' }} {{ $item->status == 'Canceled' ? 'text-bg-danger' : '' }}">
+                                                                <span
+                                                                    class="badge {{ $item->status == 'Rejected' ? 'text-bg-danger' : '' }} {{ $item->status == 'Canceled' ? 'text-bg-danger' : '' }}">
                                                                     {{ $statusLabel[$item->status] ?? $item->status }}
                                                                 </span>
                                                             </td>
@@ -218,8 +236,10 @@
                                                                     class="text-white text-decoration-none d-inline-block rounded-3"
                                                                     style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                     title="Lihat Detail">
-                                                                    <span class="d-flex justify-content-center align-items-center ">
-                                                                        <iconify-icon icon="ph:eye" width="25px"></iconify-icon>
+                                                                    <span
+                                                                        class="d-flex justify-content-center align-items-center ">
+                                                                        <iconify-icon icon="ph:eye"
+                                                                            width="25px"></iconify-icon>
                                                                     </span>
                                                                 </a>
                                                                 <form action="{{ route('orders.destroy', $item->code) }}"
@@ -230,8 +250,10 @@
                                                                         class="text-white border-0 d-inline-block rounded-3"
                                                                         style="padding: 6px 6px; background-color: rgba( 255, 255, 255, 0.2 );"
                                                                         title="Hapus">
-                                                                        <span class="d-flex justify-content-center align-items-center ">
-                                                                            <iconify-icon icon="fluent:delete-12-regular" width="25px"></iconify-icon>
+                                                                        <span
+                                                                            class="d-flex justify-content-center align-items-center ">
+                                                                            <iconify-icon icon="fluent:delete-12-regular"
+                                                                                width="25px"></iconify-icon>
                                                                         </span>
                                                                     </button>
                                                                 </form>
@@ -285,32 +307,27 @@
                                         <tr>
                                             <td>Nomor Meja</td>
                                             <td>:</td>
-                        <td>{{ $dataBuyer->table_id }}</td>
+                                            <td>{{ $dataBuyer->table_id }}</td>
                                         </tr>
                                         <tr>
                                             <td>Status Pembayaran</td>
                                             <td>:</td>
-                                            <td>
-                                                @switch($dataBuyer->payment_status)
-                                                    @case('PAID')
-                                                        <span class="badge text-bg-success">{{ $payLabel['PAID'] }}</span>
-                                                        @break
-                                                    @case('EXPIRED')
-                                                        <span class="badge text-bg-danger">{{ $payLabel['EXPIRED'] }}</span>
-                                                        @break
-                                                    @case('PENDING')
-                                                        <span class="badge text-bg-info">{{ $payLabel['PENDING'] }}</span>
-                                                        @break
-                                                    @default
-                                                        <span class="badge text-bg-secondary">{{ $dataBuyer->payment_status ?? 'N/A' }}</span>
-                                                @endswitch
+                                            <td><span
+                                                    class="badge {{ $dataBuyer->status == 'Pending' ? 'text-bg-warning' : '' }} {{ $dataBuyer->status == 'Process' ? 'text-bg-primary' : '' }}{{ $dataBuyer->status == 'Rejected' ? 'text-bg-danger' : '' }}{{ $dataBuyer->status == 'Canceled' ? 'text-bg-primary' : '' }} {{ $dataBuyer->status == 'Done' ? 'text-bg-success' : '' }}">
+                                                    {{ $dataBuyer->status == 'Pending' ? 'Menunggu' : '' }}
+                                                    {{ $dataBuyer->status == 'Process' ? 'Diproses' : '' }}
+                                                    {{ $dataBuyer->status == 'Rejected' ? 'Ditolak' : '' }}
+                                                    {{ $dataBuyer->status == 'Canceled' ? 'Dibatalkan' : '' }}
+                                                    {{ $dataBuyer->status == 'Done' ? 'Selesai' : '' }}
+                                                </span>
                                             </td>
                                         </tr>
                                         <tr>
                                             <td>Status</td>
                                             <td>:</td>
                                             <td>
-                                                <span class="badge
+                                                <span
+                                                    class="badge
                                                     {{ $dataBuyer->status == 'Pending' ? 'text-bg-warning' : '' }}
                                                     {{ $dataBuyer->status == 'Process' ? 'text-bg-primary' : '' }}
                                                     {{ $dataBuyer->status == 'Rejected' ? 'text-bg-danger' : '' }}
@@ -330,8 +347,8 @@
                                     <div class="d-flex align-items-center mb-3">
                                         <div class="d-flex justify-content-center align-items-center rounded-4 p-2"
                                             style="width: 80px; height: 80px;  background: rgba( 255, 255, 255, 0.2 );">
-                                            <img src="{{ asset('storage/menu/' . $data_order->menu->image) }}" alt="{{ $data_order->menu->name }}"
-                                                width="100%">
+                                            <img src="{{ asset('storage/menu/' . $data_order->menu->image) }}"
+                                                alt="{{ $data_order->menu->name }}" width="100%">
                                         </div>
                                         <div class="ms-3">
                                             <div class="fw-semibold fs-6">{{ $data_order->menu->name }}</div>
@@ -375,11 +392,30 @@
     @endrole
 
     <style>
-        .table { --bs-table-bg: none; --bs-table-color: white; }
-        .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active { color: #471804; }
-        .nav-tabs .nav-link { color: white; }
-        .table td, .table th { white-space: nowrap; }
-        #table-custom td, #table-custom th { white-space: normal; }
+        .table {
+            --bs-table-bg: none;
+            --bs-table-color: white;
+        }
+
+        .nav-tabs .nav-item.show .nav-link,
+        .nav-tabs .nav-link.active {
+            color: #471804;
+        }
+
+        .nav-tabs .nav-link {
+            color: white;
+        }
+
+        .table td,
+        .table th {
+            white-space: nowrap;
+        }
+
+        #table-custom td,
+        #table-custom th {
+            white-space: normal;
+        }
+
         .modal-content {
             background: rgba(255, 255, 255, 0.3);
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
@@ -398,23 +434,38 @@
             var payButton = document.getElementById('pay-button');
 
             if (payButton) {
-              payButton.addEventListener('click', function() {
-                  window.snap.pay('{{ $dataBuyer->snapToken }}', {
-                      onSuccess: function(result) { updateStatus(); },
-                      onPending: function(result) { console.log("Menunggu pembayaran...", result); },
-                      onError: function(result) { console.log("Pembayaran gagal!", result); },
-                      onClose: function() { console.log('Popup ditutup tanpa menyelesaikan pembayaran'); }
-                  });
-              });
+                payButton.addEventListener('click', function() {
+                    window.snap.pay('{{ $dataBuyer->snapToken }}', {
+                        onSuccess: function(result) {
+                            updateStatus();
+                        },
+                        onPending: function(result) {
+                            console.log("Menunggu pembayaran...", result);
+                        },
+                        onError: function(result) {
+                            console.log("Pembayaran gagal!", result);
+                        },
+                        onClose: function() {
+                            console.log('Popup ditutup tanpa menyelesaikan pembayaran');
+                        }
+                    });
+                });
             }
 
             function updateStatus() {
                 $.ajax({
                     type: 'POST',
                     url: "{{ url('orders/update/status/' . $dataBuyer->code) }}",
-                    data: { status: 'Process', _token: csrfToken },
-                    success: function() { window.location.href = '/orders'; },
-                    error: function(error) { console.log('Error:', error); }
+                    data: {
+                        status: 'Process',
+                        _token: csrfToken
+                    },
+                    success: function() {
+                        window.location.href = '/orders';
+                    },
+                    error: function(error) {
+                        console.log('Error:', error);
+                    }
                 });
             }
         })
